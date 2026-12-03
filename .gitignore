@@ -22,3 +22,10 @@ CLAUDE.md
 
 # Internal design docs — local only, never deploy
 docs/superpowers/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
