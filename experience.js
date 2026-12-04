@@ -17,7 +17,7 @@ const filterOptions = document.getElementById('filters');
 const scenes = [...document.querySelectorAll('canvas[data-scene]')].map(canvas => ({canvas, ctx: canvas.getContext('2d'), name: canvas.dataset.scene})).filter(x => x.ctx);
 let paused = false, queued = 0, pointer = 0, selectedPoint = -1, lastScroll = scrollY;
 let workIndex = 0, workProgress = 0, workBlend = 0;
-const names = stories.map(story => story.querySelector('.eyebrow').textContent.trim());
+const names = stories.map(story => story.querySelector('[data-project-name]').textContent.trim());
 const descriptions = stories.map(story => story.dataset.caption);
 const progressRail = document.createElement('div');
 progressRail.className = 'reading-progress'; progressRail.setAttribute('aria-hidden', 'true'); document.body.append(progressRail);

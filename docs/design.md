@@ -23,9 +23,9 @@ One short vertical accent sits beside the wordmark. Avoid patterned horizontal b
 
 | Pattern | Rule |
 | --- | --- |
-| Reading sections | Start headings, introductions and content on the same edge. Use the shared page width, responsive gutters and section spacing. Keep long introductions within the reading measure. |
-| Photo-led hero | Put the name first, then role and location, statement, explanation, and actions. Concentrate the desktop overlay behind the copy and use a vertical overlay on narrow screens. Keep the landscape visible and credit it within the scene. |
-| Primary and secondary links | Use a filled copper control for the hero's pilot link. Use an underlined text link for its secondary action and plain text for header navigation. Keep one clear primary action in a group. |
+| Reading sections | Use descriptive headings without labels above them. Put the project name in each case heading. Start headings, introductions and content on the same edge. Use the shared page width, responsive gutters and section spacing. Keep long introductions within the reading measure. |
+| Photo-led hero | Put the name first, then role and location, a concrete example, and actions. Concentrate the desktop overlay behind the copy and use a vertical overlay on narrow screens. Keep the landscape visible and credit it within the scene. |
+| Primary and secondary links | Use a filled copper control for the hero's pilot link. Use an underlined text link for its secondary action and plain text for header navigation. Keep one clear primary action in a group. On phones the Menu button discloses navigation and display controls. Without scripts the navigation links are visible. |
 | Utility buttons and filters | Use a 4px radius and at least 44px height. Use a border for utility controls. Pair a raised surface and copper edge with `aria-pressed` for the selected filter. Keep focus visible and test longer labels at phone widths. |
 | Evidence | Place figures on the reading surface in aligned columns. Stack them with horizontal separators on phones. Keep each figure with its label, definition and date. |
 | Project index | Use native disclosure rows with a visible focus state. With motion enabled, the row moves on hover and keyboard focus and the disclosure marker rotates when opened. |
@@ -45,3 +45,5 @@ Preserve the strength and timing of the photo parallax, hero illustration, knowl
 The credits and security pages use the same fonts and theme roles. The social card source is `docs/og-card.html` plus `docs/og-card.css`; export and inspect `og-image.png` at 1200×630 after visual changes.
 
 Run the checks listed in the README, then inspect both themes at desktop and phone sizes. Check keyboard focus, touch targets, active filters, project links, disclosure and the page with JavaScript disabled. The sitemap modification date also records changes to the published page layout. Evidence and copy review dates record their own reviews. Keep the separate archive work outside a portfolio release. Roll back by reverting the design release commit and pushing the revert.
+
+The December heading and navigation release starts at commit 3f4866c. To roll it back, revert the commit titled “Simplify portfolio headings and mobile navigation” on master and push the revert to origin.

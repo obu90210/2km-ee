@@ -77,7 +77,7 @@ a:hover { color: var(--accent); }
 .topline { padding: 8px 0 24px; }
 .wordmark { display: inline-flex; align-items: center; gap: 14px; font-family: var(--font-heading); font-size: 40px; font-weight: 900; line-height: 1; color: var(--ink); text-decoration: none; }
 .wordmark::before { content: ''; width: 7px; height: 28px; background: var(--accent); }
-h1, h2, h3, .hero-statement, .name { font-family: var(--font-heading); }
+h1, h2, h3, .name { font-family: var(--font-heading); }
 .toplinks a { display: inline-flex; align-items: center; min-height: var(--control-size); text-decoration: none; }
 .toplinks a:hover, .toplinks a:focus-visible { text-decoration: underline; }
 .primary-action, .theme-btn, .utility-button, .fbtn {
@@ -113,13 +113,11 @@ h1, h2, h3, .hero-statement, .name { font-family: var(--font-heading); }
   background: var(--paper);
   font: inherit;
 }
-.eyebrow, .section-no { color: var(--accent); font-size: 20px; font-weight: 600; }
 h1 { font-size: var(--type-page); font-weight: 900; line-height: 1; margin: 20px 0 12px; }
 strong, b { font-weight: 600; }
 .section { scroll-margin-top: 24px; }
 .section-heading { margin-bottom: var(--space-heading); }
 .section-heading h2, .contact h2 { text-wrap: balance; }
-.section-no { display: block; margin-bottom: 12px; }
 h2 { font-size: var(--type-section); font-weight: 900; line-height: 1.04; }
 h3 { font-size: var(--type-subhead); font-weight: 700; line-height: 1.15; }
 #about { background: var(--paper-raise); border-radius: 24px; padding: 56px; }

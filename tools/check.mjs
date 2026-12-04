@@ -16,11 +16,12 @@ assert.ok(service, 'A declared service describes the visible engagement');
 assert.equal(service.provider['@id'], graph.find(x => x['@type'] === 'Person')['@id'], 'Service attribution');
 assert.equal(service.url, 'https://2km.ee/#work-together', 'Canonical service link');
 for (const field of ['name', 'description']) {
-  const visible = html.match(new RegExp(`data-service-${field}>([\\s\\S]*?)</(?:span|p)>`));
+  const visible = html.match(new RegExp(`data-service-${field}>([\\s\\S]*?)</(?:h2|p)>`));
   assert.ok(visible, 'Visible service ' + field);
   assert.equal(text(visible[1]), service[field], 'Service ' + field + ' agrees with visible copy');
   assert.ok(llms.includes(service[field]), 'Plain-text service ' + field);
 }
+assert.doesNotMatch(html, /class="(?:section-no|eyebrow|evidence-kicker)"/, 'Headings stand on their own');
 const entries = [...html.matchAll(/<details class="entry" data-cat="([^"]+)" id="([^"]+)">([\s\S]*?)<\/details>/g)];
 assert.equal(entries.length, projects.length);
 assert.equal(projects.length, collection.mainEntity.numberOfItems);

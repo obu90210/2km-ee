@@ -1,6 +1,33 @@
 // Progressive enhancement. The page renders complete without JS:
 // entries visible, native <details> expansion, light theme by default.
 
+// Navigation stays expanded until the phone menu is available.
+const navToggle = document.getElementById('nav-toggle');
+if (navToggle) {
+  const nav = document.getElementById('main-navigation');
+  const compact = matchMedia('(max-width: 640px)');
+  function setMenuOpen(open) {
+    navToggle.setAttribute('aria-expanded', String(open));
+    nav.hidden = !open;
+  }
+  function fitMenu() {
+    navToggle.hidden = !compact.matches;
+    setMenuOpen(!compact.matches || nav.contains(document.activeElement));
+  }
+  navToggle.addEventListener('click', () => setMenuOpen(nav.hidden));
+  nav.addEventListener('click', event => {
+    if (compact.matches && event.target.closest('a[href^="#"]')) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && compact.matches && !nav.hidden) {
+      setMenuOpen(false);
+      navToggle.focus();
+    }
+  });
+  compact.addEventListener('change', fitMenu);
+  fitMenu();
+}
+
 // Theme toggle (initial theme already applied by theme.js)
 const themeBtn = document.getElementById('theme-toggle');
 if (themeBtn) {
