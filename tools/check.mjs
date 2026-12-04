@@ -123,6 +123,14 @@ assert.ok(clickDisclosure.includes(`(${roundedRate}%).`), 'The citation text inc
 assert.ok(llms.includes(counts[1] + ' turns included a source click'), 'The source-click count matches the plain-text evidence');
 const clickWindow = [...clickDisclosure.matchAll(/<time datetime="([^"]+)">/g)].map(match => match[1]);
 assert.equal(clickWindow.join('/'), graph.find(item => item['@id'] === 'https://2km.ee/#chatbot-snapshot').temporalCoverage, 'The source-click citation uses the chatbot snapshot window');
+const measurementDates = clickWindow.map(stamp => stamp.slice(0, 10));
+for (const [metric, label] of [['public-turns', 'Chatbot usage'], ['source-click-rate', 'Source clicks']]) {
+  const card = [...html.matchAll(/<article class="evidence-card">([\s\S]*?)<\/article>/g)]
+    .find(([, body]) => body.includes(`data-metric="${metric}"`))?.[1];
+  const dateLine = card?.match(/<p class="evidence-date">([\s\S]*?)<\/p>/)?.[1];
+  assert.ok(dateLine?.startsWith(label + ' measured from '), 'Measurement period labelled on ' + metric);
+  assert.deepEqual([...dateLine.matchAll(/<time datetime="([^"]+)">/g)].map(match => match[1]), measurementDates);
+}
 const stories = [...html.matchAll(/<article class="case" data-work="(\d+)" data-illustration="([^"]+)" data-caption="([^"]+)"/g)];
 assert.equal(stories.length, 5);
 assert.deepEqual(stories.map(s => s[2]), ['connector', 'chatbot', 'knowledge', 'development', 'testing']);

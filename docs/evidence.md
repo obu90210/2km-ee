@@ -1,20 +1,20 @@
 # Portfolio evidence
 
-Project reviews updated 4 December 2026. Chatbot figures were refreshed on 1 November 2026 with a read-only production aggregate. Figures below are dated observations recorded in the maintainer’s project operations. They are not independently audited or automatically refreshed.
+Project reviews updated 4 December 2026. Chatbot figures were refreshed on 4 December 2026 with a read-only production aggregate. Figures below are dated observations recorded in the maintainer’s project operations. They are not independently audited or automatically refreshed.
 
 | Measure | Value | Observation period |
 | --- | --- | --- |
-| Public chat turns | 4,249 | 25 September 2026 00:00:00 UTC to 1 November 2026 20:04:09 UTC |
-| Turns with a source click | 1,130, approximately 26.6% | Same chatbot window; denominator is all 4,249 public turns |
-| Median answer completion | 10.4 seconds | Same chatbot window; 4,249 recorded timings |
-| Median first token | 6.0 seconds | Same chatbot window; 4,183 recorded timings |
+| Public chat turns | 9,486 | 25 September 2026 00:00:00 UTC to 4 December 2026 21:43:03 UTC |
+| Turns with a source click | 2,398, approximately 25.3% | Same chatbot window; denominator is all 9,486 public turns |
+| Median answer completion | 10.5 seconds | Same chatbot window; 9,486 recorded timings |
+| Median first token | 5.9 seconds | Same chatbot window; 9,390 recorded timings |
 | Indexed knowledge records | 43,583 | Separate snapshot, 20 October 2026 |
 
 The chatbot scope excludes staff/evaluation traffic and junk. A turn represents a recorded question or lookup. It is not a count of people, complete conversations, successful answers or resolved cases. A source click is engagement with a cited link or article card; it does not establish whether a ticket was avoided or the answer was correct.
 
-The cutoff is 22:04:09 in Tallinn on 1 November; that day is partial. The window starts at midnight UTC, replacing the former 25 September 15:00–8 October snapshot rather than extending its exact start time. The figures therefore must not be used as a like-for-like growth comparison.
+The measurement starts at 00:00:00 UTC on 25 September. This extends the November report from the same start date. The exclusive cutoff was 21:43:03 UTC (23:43:03 Tallinn time) on 4 December, so the final day is partial.
 
-The aggregate used a read-only database transaction and the production reporting helpers for public traffic, the current configured office exclusion, and the stored non-junk flag. Source engagement counts each turn once when at least one associated source-click record exists, divided by all included turns; this differs from a rate calculated only over answers offering links. Timing medians use recorded total-request and request-to-first-token milliseconds, rounded to one decimal second; missing first-token timings are excluded. Only counts, timing medians and dates were returned; no visitor text, identifiers or source URLs were exported.
+The aggregate used a read-only database transaction and the production reporting helpers for public traffic, the current configured office exclusion, and the stored non-junk flag. Source engagement counts each turn once when at least one associated source-click record exists before the measurement cutoff, divided by all included turns; this differs from a rate calculated only over answers offering links. Timing medians use recorded total-request and request-to-first-token milliseconds, rounded to one decimal second; missing first-token timings are excluded. Only counts, timing medians and dates were returned; no visitor text, identifiers or source URLs were exported.
 
 The public source-click calculation is linked directly at `https://2km.ee/#source-click-rate`. The Copy citation button uses the same visible count, UTC window and scope. When refreshing the snapshot, update the disclosure alongside the other public figures. The portfolio check compares its rate, denominator, numerator and window with JSON-LD and `llms.txt`.
 
@@ -47,3 +47,5 @@ On 29 October, Hyperspace Migration was listed as In development. A read-only im
 The pre-release GitHub revision was b8b6be2. To roll back this publication, revert the commit titled “Feature the ERP connector and refresh portfolio evidence” on master and push the revert to origin.
 
 The buyer-workflow update starts from revision 00c99c7. To roll it back, revert the commit titled “Show how teams use the ERP connector” on master and push the revert to origin.
+
+The December chatbot refresh starts from revision ef40e04. To roll it back, revert the commit titled “Refresh and label the chatbot measurement window” on master and push the revert to origin.
