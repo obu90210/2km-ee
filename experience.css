@@ -70,6 +70,9 @@ main > .section { max-width: var(--layout-width); margin-inline: auto; padding: 
 .work-stories .case:first-child { border-top: 0; padding-top: 30px; }
 .case-title h3 { font-size: var(--type-story); margin-top: 20px; }
 .case-body { margin-top: 32px; }
+.connector-workflows { margin: 24px 0; }
+.connector-workflows dt { font-weight: 600; }
+.connector-workflows dd { margin: 0 0 16px; }
 .case-title .eyebrow { display: flex; align-items: center; gap: 12px; }
 .fleet-visual { position: relative; height: 270px; background: var(--scene-bg); margin: 40px 0 32px; border-radius: 4px; overflow: hidden; color: var(--scene-ink); }
 .fleet-visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

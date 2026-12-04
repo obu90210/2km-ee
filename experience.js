@@ -153,16 +153,18 @@ function drawWork({c,w,h}, idx, p) {
     c.fillStyle='#233d4f';c.beginPath();c.arc(300,cy,50,0,Math.PI*2);c.fill();
     c.strokeStyle='#bde6ff';c.lineWidth=2;c.beginPath();c.arc(295,cy-5,17,0,Math.PI*2);c.stroke();line(c,[[307,cy+8],[325,cy+26]],'#bde6ff',2);
   } else if (illustration === 'connector') {
-    box(c, 44, cy - 100, 206, 164, 'UNPAID INVOICES');
-    for (let row = 0; row < 3; row++) {
-      const y = cy - 50 + row * 38;
-      line(c, [[62, y], [157, y]]);
-      line(c, [[188, y], [228, y]]);
-    }
-    line(c, [[250, cy], [336, cy]]);
-    dot(c, 250 + p * 86, cy, 4);
-    box(c, 336, cy - 59, 204, 118, 'PAYMENT DRAFT');
-    text(c, 'Review and approve', 350, cy + 10);
+    const workflows = [
+      ['CUSTOMER HISTORY', 'QUOTATION'],
+      ['PACKING LIST', 'GOODS RECEIPT'],
+      ['CUSTOMER BALANCES', 'RECEIVABLES'],
+    ];
+    workflows.forEach(([source, result], row) => {
+      const y = cy - 96 + row * 74;
+      box(c, 44, y, 200, 46, source);
+      line(c, [[244, y + 23], [330, y + 23]]);
+      dot(c, 244 + p * 86, y + 23, 3);
+      box(c, 330, y, 210, 46, result);
+    });
   } else if(illustration==='testing') {
     const labels=['AUTHOR','GENERATE','RUN','REVIEW'];
     labels.forEach((s,j)=>{const x=52+j*135;box(c,x,cy-55,100,85,s);if(j<3)line(c,[[x+100,cy-10],[x+135,cy-10]],'#92d1f2');dot(c,x+50,cy+3,6,j<=Math.floor(p*4)?'#bde6ff':'#405b6c');});

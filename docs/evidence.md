@@ -29,7 +29,7 @@ The rating sample is small and self-selected. The page makes no satisfaction, su
 3. Update visible HTML, its `data-metric` values, JSON-LD datasets, `llms.txt`, and this document together. Keep the source report in the appropriate private project; public provenance is described here without internal locations.
 4. Update review/sitemap dates and run `node tools/check.mjs`. Inspect the page and social preview, then publish only within the owner's authorised scope.
 
-Astromech Link opens Selected work with a buyer’s question about unpaid invoices. Customer Chatbot, Jedi Archives, Holocron and Autotests Portal follow. Customer answers remain within the product-support knowledge base.
+Astromech Link opens Selected work with examples from sales, purchasing, warehouse operations and finance. Customer Chatbot, Jedi Archives, Holocron and Autotests Portal follow. Customer answers remain within the product-support knowledge base.
 
 Each public project status includes its own evidence date in the project row, JSON-LD status text, and plain-text entry. Use month precision for the July 2026 snapshot and the recorded day for later project reviews. An editorial modification date describes the portfolio copy; the status date describes the evidence behind the label.
 
@@ -39,9 +39,11 @@ On 29 October, Hyperspace Migration was listed as In development. A read-only im
 
 ## Project reviews on 4 December 2026
 
-- Astromech Link. The connector guide documents reading unpaid purchase invoices under the user’s permissions and previewing, approving and reading back a supplier payment draft when writing is enabled. Bank execution is a separate step.
+- Astromech Link. The user guide at the released December revision documents queries about customer sales, receivables, stock valuation and trial balances. It covers quotations, sales orders, purchase orders and draft supplier payments within the user’s ERP permissions. The goods-receipt workflow accepts delivery lines from a packing list, PDF or spreadsheet, checks item matches and previews the stock movement for approval. The buyer examples describe supported workflows. They make no claim about time saved or sales volume.
 - Threepio Lexicon. The service capability response listed seven language variants with spelling support. An Estonian dictionary lookup returned *arvet* as the singular partitive of *arve*.
 - HoloNet. The CMS workflow documentation describes before-and-after review, contributor drafts, editor approval and existing country and role permissions.
 - Hyperspace Migration. Deployment notes record a colleague pilot. The December reconciliation records include completed comparisons and checks that still need investigation. The separately cited 486-record rehearsal retains its October date.
 
 The pre-release GitHub revision was b8b6be2. To roll back this publication, revert the commit titled “Feature the ERP connector and refresh portfolio evidence” on master and push the revert to origin.
+
+The buyer-workflow update starts from revision 00c99c7. To roll it back, revert the commit titled “Show how teams use the ERP connector” on master and push the revert to origin.
