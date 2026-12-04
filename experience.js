@@ -210,15 +210,13 @@ function update() {
     flow.querySelectorAll('.flow-node').forEach((node,i)=>node.style.setProperty('--node-lift',`${(1-clamp(fp*1.6-i*.18))*32}px`));
   }
   if(reduced.matches){hero.style.removeProperty('--photo-y');coast.style.removeProperty('--coast-y');flow.style.setProperty('--flow','1');flow.querySelectorAll('.flow-node').forEach(x=>x.style.removeProperty('--node-lift'));}
-  // The selected case follows the reader even while crossfades are paused.
-  if(reduced.matches) { workBlend=0;workIndex=0;workProgress=.5; }
-  else {
-    const blend = storyBlend(stories.map(story => story.getBoundingClientRect().top), innerHeight);
-    workIndex = Math.round(blend);
-    workBlend = paused ? workIndex : blend;
-    const rect = stories[workIndex].getBoundingClientRect();
-    workProgress = paused ? .5 : clamp((innerHeight * .7 - rect.top) / (rect.height + innerHeight * .25));
-  }
+  // Keep the illustration with its story in every motion setting.
+  const storyRects = stories.map(story => story.getBoundingClientRect());
+  const blend = storyBlend(storyRects.map(rect => rect.top), innerHeight);
+  workIndex = Math.round(blend);
+  workBlend = staticMode ? workIndex : blend;
+  const rect = storyRects[workIndex];
+  workProgress = staticMode ? .5 : clamp((innerHeight * .7 - rect.top) / (rect.height + innerHeight * .25));
   document.getElementById('work-label').textContent=names[workIndex];
   document.getElementById('work-description').textContent=descriptions[workIndex];
   document.getElementById('work-counter').textContent=`0${workIndex+1} / ${String(stories.length).padStart(2, '0')}`;

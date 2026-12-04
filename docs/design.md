@@ -40,7 +40,7 @@ The pilot's email action and related-work link belong with the opening offer. Us
 
 ## Motion, sharing and maintenance
 
-Preserve the strength and timing of the photo parallax, hero illustration, knowledge flow, selected-work illustrations and project index through visual refinements. Agree motion changes with the owner. Pause motion and the operating system's reduced-motion preference take priority. During manual pause, the selected-work diagram and caption advance to the current case without a crossfade. Page content remains ordinary HTML and readable without scripts.
+Preserve the strength and timing of the photo parallax, hero illustration, knowledge flow, selected-work illustrations and project index through visual refinements. Agree motion changes with the owner. Pause motion and the operating system's reduced-motion preference take priority. On desktop, Selected work stories share the section heading’s left edge. The current project illustration stays alongside them on the right. On phones it sits above the story. Reduced motion and manual pause both show a still illustration for the current case as the reader scrolls. Page content remains ordinary HTML and readable without scripts.
 
 The credits and security pages use the same fonts and theme roles. The social card source is `docs/og-card.html` plus `docs/og-card.css`; export and inspect `og-image.png` at 1200×630 after visual changes.
 
