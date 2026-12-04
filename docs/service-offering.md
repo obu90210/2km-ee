@@ -29,8 +29,8 @@ Wholesale/retail: prepare order entries for review and flag missing information 
 
 Services: connect enquiries, quotations, scheduled work, timesheets and billing to show the next action.
 
-These are illustrative applications to scope with each business, not additional completed projects or sector qualifications. Sector specialists validate their own business requirements. The existing 32 projects and separately dated results remain the evidence of delivered work.
+These are illustrative applications to scope with each business, not additional completed projects or sector qualifications. Sector specialists validate their own business requirements. The project index records the delivery status of individual projects and the dates of measured results.
 
 ## Website design
 
-Preserve the existing static architecture, photographs, typography, themes, animations, permanent project links and 32-project index. Broaden the introduction; retain the knowledge/chatbot results as the first evidence section. Add a native Work together section after those results, with four pilot steps and clearly labelled possible applications. Align contact copy, plain text, JSON-LD Service/Person/WebSite records and the social preview. All new content is available without JavaScript. No backend, form, pricing, new runtime resources or hosting changes are introduced.
+Preserve the existing static architecture, photographs, typography, themes, animations, permanent project links and project index. Broaden the introduction; retain the knowledge/chatbot results as the first evidence section. Add a native Work together section after those results, with four pilot steps and clearly labelled possible applications. Align contact copy, plain text, JSON-LD Service/Person/WebSite records and the social preview. All new content is available without JavaScript. No backend, form, pricing, new runtime resources or hosting changes are introduced.

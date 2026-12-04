@@ -1,6 +1,6 @@
 # Portfolio evidence
 
-Page updated 1 November 2026. Chatbot figures were refreshed with a read-only production aggregate. Figures below are dated observations recorded in the maintainer’s project operations. They are not independently audited or automatically refreshed.
+Project reviews updated 4 December 2026. Chatbot figures were refreshed on 1 November 2026 with a read-only production aggregate. Figures below are dated observations recorded in the maintainer’s project operations. They are not independently audited or automatically refreshed.
 
 | Measure | Value | Observation period |
 | --- | --- | --- |
@@ -29,10 +29,19 @@ The rating sample is small and self-selected. The page makes no satisfaction, su
 3. Update visible HTML, its `data-metric` values, JSON-LD datasets, `llms.txt`, and this document together. Keep the source report in the appropriate private project; public provenance is described here without internal locations.
 4. Update review/sitemap dates and run `node tools/check.mjs`. Inspect the page and social preview, then publish only within the owner's authorised scope.
 
-Case-study order is deliberate: Customer Chatbot, Jedi Archives, Holocron, Autotests Portal. It moves from customer use through the shared knowledge foundation to developer context and verification. Customer answers remain within the product-support knowledge base.
+Astromech Link opens Selected work with a buyer’s question about unpaid invoices. Customer Chatbot, Jedi Archives, Holocron and Autotests Portal follow. Customer answers remain within the product-support knowledge base.
 
 Each public project status includes its own evidence date in the project row, JSON-LD status text, and plain-text entry. Use month precision for the July 2026 snapshot and the recorded day for later project reviews. An editorial modification date describes the portfolio copy; the status date describes the evidence behind the label.
 
 ## Migration development evidence — 29 October 2026
 
-Hyperspace Migration is listed as In development. A read-only implementation review and the project's recorded manual verification support the description: a 486-record test-company rehearsal completed, including recovery after a saved record's API response was lost. This is a controlled test rehearsal, not a customer migration or production-readiness claim. Automated reconciliation and final cut-over work remain in development. The public entry includes no customer data, private product names or internal system locations.
+On 29 October, Hyperspace Migration was listed as In development. A read-only implementation review and the project's recorded manual verification support the description: a 486-record test-company rehearsal completed, including recovery after a saved record's API response was lost. This is a controlled test rehearsal, not a customer migration or production-readiness claim. At that review, automated reconciliation and final cut-over were in development. The public entry includes no customer data, private product names or internal system locations.
+
+## Project reviews on 4 December 2026
+
+- Astromech Link. The connector guide documents reading unpaid purchase invoices under the user’s permissions and previewing, approving and reading back a supplier payment draft when writing is enabled. Bank execution is a separate step.
+- Threepio Lexicon. The service capability response listed seven language variants with spelling support. An Estonian dictionary lookup returned *arvet* as the singular partitive of *arve*.
+- HoloNet. The CMS workflow documentation describes before-and-after review, contributor drafts, editor approval and existing country and role permissions.
+- Hyperspace Migration. Deployment notes record a colleague pilot. The December reconciliation records include completed comparisons and checks that still need investigation. The separately cited 486-record rehearsal retains its October date.
+
+The pre-release GitHub revision was b8b6be2. To roll back this publication, revert the commit titled “Feature the ERP connector and refresh portfolio evidence” on master and push the revert to origin.

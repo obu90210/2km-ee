@@ -124,9 +124,9 @@ assert.ok(llms.includes(counts[1] + ' turns included a source click'), 'The sour
 const clickWindow = [...clickDisclosure.matchAll(/<time datetime="([^"]+)">/g)].map(match => match[1]);
 assert.equal(clickWindow.join('/'), graph.find(item => item['@id'] === 'https://2km.ee/#chatbot-snapshot').temporalCoverage, 'The source-click citation uses the chatbot snapshot window');
 const stories = [...html.matchAll(/<article class="case" data-work="(\d+)" data-illustration="([^"]+)" data-caption="([^"]+)"/g)];
-assert.equal(stories.length, 4);
-assert.deepEqual(stories.map(s => s[2]), ['chatbot', 'knowledge', 'development', 'testing']);
-assert.deepEqual(stories.map(s => Number(s[1])), [0, 1, 2, 3]);
+assert.equal(stories.length, 5);
+assert.deepEqual(stories.map(s => s[2]), ['connector', 'chatbot', 'knowledge', 'development', 'testing']);
+assert.deepEqual(stories.map(s => Number(s[1])), [0, 1, 2, 3, 4]);
 const reviewed = collection.dateModified;
 const homepageModified = read('sitemap.xml').match(/<loc>https:\/\/2km\.ee\/<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
 assert.ok(homepageModified && homepageModified >= reviewed, 'Homepage sitemap date covers the portfolio content review');

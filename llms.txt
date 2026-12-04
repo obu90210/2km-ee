@@ -5,13 +5,13 @@
 Canonical portfolio: https://2km.ee/
 GitHub: https://github.com/obu90210
 Contact: kaupo@2km.ee
-Content reviewed: 2026-11-01.
+Content reviewed: 2026-12-04.
 
 ## About
 
 Kaupo helps businesses connect their knowledge, systems and workflows with AI. He brings 20+ years of ERP domain experience to focused AI pilots, platform design, implementation with coding assistants and developers, and operations. His work connects business requirements, MCP knowledge services, RAG, developer workflows, integration testing, and business applications. Claude supported much of the existing work; Codex is now part of his workflow too. He also uses a shared GPU AI box and runs models entirely locally on his own PC’s graphics card. He works across macOS, Windows, and Linux every day.
 
-This is an author-maintained portfolio, not independent certification. Organisations, proprietary products, and customers are anonymised with Star Wars codenames. Technology names are literal. Customer Chatbot was reviewed against 1 November 2026 operating records; Jedi Archives retains its 20 October snapshot. Hyperspace Migration reflects a 29 October 2026 development and test-rehearsal review. Other project statuses remain a July 2026 snapshot; the invoicing project is explicitly a prototype. Usage figures below are dated observations, not current totals or claims of support resolution, satisfaction, or uptime.
+This is an author-maintained portfolio, not independent certification. Organisations, proprietary products, and customers are anonymised with Star Wars codenames. Technology names are literal. Astromech Link, Threepio Lexicon, HoloNet and Hyperspace Migration were reviewed on 4 December 2026. Customer Chatbot uses its 1 November operating snapshot and Jedi Archives its 20 October index count. The other project statuses date to July 2026. Usage figures below are dated observations, not current totals or claims of support resolution, satisfaction, or uptime.
 
 ## Website security
 
@@ -19,7 +19,7 @@ The portfolio is static, with first-party scripts, styles, fonts and images. It 
 
 ## Recorded results
 
-The shared product knowledge service and customer chatbot are the lead case study: specialist ERP knowledge becomes searchable context and cited customer answers; usage and feedback guide improvements.
+The shared product knowledge service and customer chatbot provide the measured results below. Customers can follow citations back to product guidance. Usage and feedback guide improvements.
 
 - 4,249 public chat turns, 25 September 2026 at 00:00 UTC to 1 November 2026 at 20:04 UTC (22:04 in Tallinn; final day partial). Public, non-junk scope; staff and evaluation traffic excluded. A turn is one question or lookup, not a unique user or resolved support case.
 - 1,130 turns included a source click, approximately 26.6% of all public turns. Source clicks measure engagement, not answer accuracy or avoided support tickets. Calculation, measurement window and citation: https://2km.ee/#source-click-rate.
@@ -58,6 +58,7 @@ Possible applications to explore with your team. Each depends on your processes,
 
 ## Selected work
 
+- [Astromech Link](https://2km.ee/#astromech-link): A buyer wants to know which supplier invoices need paying. Finding the right report and turning its figures into a payment draft are two steps in the same job. I own the product decisions about what people can ask, what the connector can change and where approval belongs. I work with a developer and AI coding assistants on implementation and testing. Ask “Which purchase invoices are unpaid?” The assistant can look them up in the buyer’s own ERP. With writing enabled, the buyer can then review a proposed supplier payment, approve it and see the saved draft. Sending money stays with the bank payment workflow.
 - [Customer Chatbot](https://2km.ee/#customer-chatbot): Customers know the problem they are trying to solve. They should not need to know which manual, article, or ERP term contains the answer. I build and operate a support assistant around the product knowledge base: retrieval, source citations, multilingual support, feedback, and the controls needed for a public service. The recorded 25 September–1 November 2026 window contains 4,249 public chat turns; 26.6% included a source click. Those signals help me see what people ask and where the guidance needs work.
 - [Jedi Archives](https://2km.ee/#jedi-archives): Useful product knowledge is spread across FAQs, manuals, references, and support material. It needs to be searchable and maintained before an assistant can use it well. I build and operate the shared knowledge service, from source ingestion and terminology to search and article retrieval through the Model Context Protocol (MCP). The index held 43,583 records in the 20 October snapshot. The same knowledge foundation supports assistant workflows and the customer chatbot. Customer answers stay within the product-support knowledge base.
 - [Holocron](https://2km.ee/#holocron): Specialist ERP development conventions and guides need to be available when a developer or coding assistant needs them. My work brings development documentation, reusable reference material, and controlled assistant access into one service for the development workflow. Coding assistants can retrieve relevant domain material before proposing changes. Vector search and reranking support retrieval; company sign-in controls access to internal material.
@@ -109,9 +110,9 @@ Technologies: Python, MCP SDK, SQLite, FastAPI, OAuth2/Entra, Docker.
 
 ### [HoloNet](https://2km.ee/#holonet)
 
-AI Infrastructure | Active as of July 2026
+AI Infrastructure | Active as of 4 December 2026
 
-A shared publishing hub for product help. A country-aware content service brings multilingual product help behind a common API. Editorial tools, translation workflows, and publishing integrations support reuse across websites and support tools.
+Review and publish multilingual product help. Support articles serve several countries. In the CMS, a contributor can ask the assistant to correct an article, compare the proposed wording with the original and send a draft to an editor. The editor decides whether to publish. The same country and role permissions apply in the assistant and the CMS.
 
 Technologies: Python, Starlette, SQLite FTS5, React, Vite, Tailwind, SAML/Entra, Docker.
 
@@ -325,8 +326,24 @@ Technologies: Claude Skills, Python, Aurebesh, Jira API.
 
 ### [Hyperspace Migration](https://2km.ee/#hyperspace-migration)
 
-Web App | In development as of 29 October 2026
+Web App | Colleague pilot as of 4 December 2026
 
-Move accounting history with traceable decisions. Moving a company between accounting systems means preserving balances, open invoices, payments, VAT and currency differences. I define the accounting rules, migration safeguards and consultant workflow, and guide implementation with AI coding assistants. The application preserves raw extracts, records mapping decisions, verifies target settings and loads a frozen plan with recovery after interrupted requests. A 486-record test-company rehearsal completed, including recovery after a lost API response. Automated reconciliation and final cut-over remain in development.
+Reconcile accounting records after migration. I define the accounting rules and guide AI-assisted implementation with colleagues. A 486-record test-company rehearsal completed, including recovery after a lost API response. Colleagues now use a deployed pilot to compare source and target balances and open invoices. The reconciliation shows which checks agree, which differ and which still lack evidence. Consultants can follow up before signing off a migration.
 
 Technologies: TypeScript, Fastify, React, PostgreSQL, REST APIs, Docker.
+
+### [Astromech Link](https://2km.ee/#astromech-link)
+
+Integration | Active as of 4 December 2026
+
+Ask your ERP which supplier invoices are unpaid. A buyer can ask an AI assistant which purchase invoices are unpaid. The connector looks up records or reports using the buyer’s ERP permissions. With writing enabled, the assistant can prepare a draft supplier payment, show its fields for approval and read the saved draft back. Sending money stays with the buyer’s usual bank payment process.
+
+Technologies: Model Context Protocol (MCP), ERP REST API, Python.
+
+### [Threepio Lexicon](https://2km.ee/#threepio-lexicon)
+
+AI Infrastructure | Active as of 4 December 2026
+
+Check the words an assistant writes. A writing assistant can check spelling and word forms against dictionaries for Estonian, Finnish, Latvian, Lithuanian, Swedish and both Norwegian written standards, Bokmål and Nynorsk. For example, it can look up the Estonian word arve (invoice) and verify its singular partitive form, arvet. The service reports which checks each language supports.
+
+Technologies: Model Context Protocol (MCP), dictionary-backed morphology, Vabamorf.
