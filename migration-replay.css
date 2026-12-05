@@ -55,6 +55,10 @@
 .replay-status { font-size: var(--type-support); }
 .replay-status:not(:empty) { margin-top: 12px; }
 
+/* With every step visible, read the replay and its source down one column. */
+.replay-shell:has(.replay-demo:not([data-interactive])) { max-width: calc(var(--layout-measure) + 2 * var(--layout-gutter)); }
+.replay-layout:has(.replay-demo:not([data-interactive])) { grid-template-columns: minmax(0, 1fr); gap: var(--space-heading); }
+
 @media (max-width: 760px) {
   .replay-layout { grid-template-columns: 1fr; padding-top: 32px; }
   .replay-intro h1 { margin-bottom: 16px; }

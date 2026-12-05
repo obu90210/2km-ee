@@ -90,7 +90,7 @@ main > .section { max-width: var(--layout-width); margin-inline: auto; padding: 
 .trail-status:not(:empty) { margin-top: 12px; }
 .trail-view { margin-block: 24px 32px; }
 .trail-view .fleet-visual { margin: 0; }
-.trail-view[data-active-trail] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: start; gap: var(--layout-gutter); }
+.trail-view[data-active-trail] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--layout-gutter); }
 .project-trail { scroll-margin-block: 24px; min-width: 0; }
 .project-trail + .project-trail { margin-top: 26px; }
 .trail-view[data-active-trail] .project-trail { margin: 0; }
@@ -117,6 +117,13 @@ main > .section { max-width: var(--layout-width); margin-inline: auto; padding: 
 }
 .fleet-point[data-trail-order]:is(:hover, :focus-visible)::before { transform: scale(1.15); }
 .trail-view[data-active-trail] .fleet-point:not([data-trail-order]):not(:hover):not(:focus-visible)::before { opacity: .6; }
+/* Small categories need less map space. Denser groups keep the larger hit area. */
+.trail-view .fleet-visual:not(:has(.fleet-point:nth-child(5 of :not([hidden])))) { height: 180px; }
+@media (min-width: 851px) {
+  .trail-view[data-active-trail] .fleet-visual { align-self: stretch; height: auto; min-height: 270px; }
+  .trail-view:has(.fleet-visual[hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--layout-gutter); }
+  .trail-view:has(.fleet-visual[hidden]) .project-trail { margin-block: 0; }
+}
 @media (max-width: 850px) {
   .trail-view[data-active-trail] { grid-template-columns: minmax(0, 1fr); }
 }
@@ -208,6 +215,35 @@ html[data-motion='paused'] .row, html[data-motion='paused'] .fleet-point::before
 .metric-citation p + p { margin-top: 12px; }
 .metric-citation strong { color: var(--ink); }
 .metric-citation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+/* Let the native disclosure grow below all three figures while their dates stay in the figures' row. */
+@media (min-width: 761px) {
+  @supports (grid-template-rows: subgrid) and selector(details::details-content) {
+    .evidence-grid { container-type: inline-size; }
+    .evidence-grid:has(.metric-disclosure[open]) > .evidence-card { grid-row: 1 / span 2; }
+    .evidence-grid > .evidence-card:has(.metric-disclosure[open]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      grid-column: 2;
+      grid-row: 1 / span 3;
+    }
+    .metric-disclosure[open] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      grid-column: 1;
+      grid-row: 1 / span 3;
+    }
+    .metric-disclosure[open]::details-content { grid-row: 3; }
+    .metric-disclosure[open] + .evidence-date { grid-column: 1; grid-row: 2; }
+    .metric-disclosure[open] .metric-citation {
+      width: 100cqi;
+      margin-inline-start: calc((100% - 100cqi) / 2);
+      margin-top: 20px;
+    }
+    .metric-citation p { max-width: var(--layout-measure); }
+  }
+}
 .metric-citation-actions a { display: inline-flex; align-items: center; min-height: var(--control-size); }
 .evidence-method { border-bottom: 1px solid var(--hair); margin-top: 28px; }
 .evidence-method summary { padding: 18px 0; cursor: pointer; color: var(--accent); font-size: 20px; font-weight: 600; }
