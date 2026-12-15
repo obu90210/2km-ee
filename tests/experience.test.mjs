@@ -1,20 +1,31 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {clamp, storyBlend, constellation} from '../experience-geometry.js';
-assert.equal(clamp(-2),0); assert.equal(clamp(2),1);
-assert.equal(storyBlend([100,1000,2000,3000],1000),0);
-assert.equal(storyBlend([-500,500,1500,2500],1000),.5);
-assert.equal(storyBlend([-1000,0,1000,2000],1000),1);
-assert.equal(storyBlend([-3000,-2000,-1000,0],1000),3);
-assert.equal(storyBlend([-4000,-3000,-2000,-1000,0],1000),4);
-const positions=[0,850,1700,2550,3400];
+import {clamp, progress, constellation} from '../experience-geometry.js';
+assert.equal(clamp(-2),0);
+assert.equal(clamp(2),1);
+const positions=[0,850,1700,2550,3400,3550,4460];
+assert.deepEqual(progress(positions,0),{index:0,percent:0});
+assert.deepEqual(progress(positions,4460),{index:6,percent:100});
 let previous=0;
-for(let scroll=0;scroll<=4400;scroll+=10){const tops=positions.map(p=>p-scroll);const state=storyBlend(tops,900);assert.ok(state>=previous&&state<=4);assert.equal(state,storyBlend(tops,900));previous=state;}
-const points=constellation(34);assert.equal(points.length,34);assert.deepEqual(points,constellation(34));assert.ok(points.every(p=>p.x>.05&&p.x<.95&&p.y>.1&&p.y<.9));
+for(let scroll=0; scroll<=4500; scroll++){
+  const state=progress(positions,scroll);
+  assert.ok(state.percent>=previous && state.percent<=100);
+  assert.equal(state.index,positions.findLastIndex(top=>top<=scroll+1));
+  assert.deepEqual(state,progress(positions,scroll));
+  previous=state.percent;
+}
+const points=constellation(34);
+assert.equal(points.length,34);
+assert.deepEqual(points,constellation(34));
+assert.ok(points.every(p=>p.x>.035 && p.x<.965 && p.y>.048 && p.y<.952));
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-assert.equal((html.match(/data-scene=/g)||[]).length,4);
+assert.equal((html.match(/class="vista"/g)||[]).length,3);
 assert.equal((html.match(/data-work=/g)||[]).length,5);
-assert.ok(!html.includes('data-journey'));
-assert.ok(html.includes('/photo-credits.html'));
-for(const name of ['experience.js','experience-geometry.js','experience.css','photo-credits.html','assets/viru-bog.jpg','assets/kasmu-coast.jpg']) assert.ok(fs.existsSync(new URL('../'+name,import.meta.url)));
-console.log('PASS: scroll boundaries, reversible deterministic transitions, bounded 34-point constellation, scene markup and assets');
+const nav=html.match(/<div id="sections">([\s\S]*?)<\/div>/)[1];
+assert.deepEqual([...nav.matchAll(/href="#(\w+)"/g)].map(m=>m[1]),['a','story','connector','accounting','chatbot','projects','about']);
+for(const id of ['prevProject','nextProject','counter','category','query','approve','compare','advance','stars','list']){
+  assert.ok(html.includes('id="'+id+'"'),id);
+}
+assert.ok(html.includes('/photo-credits'));
+for(const name of ['experience.js','experience-geometry.js','experience.css','photo-credits.html','assets/viru-bog.jpg','assets/kasmu-coast.jpg','assets/sunset.jpg','assets/AlbertSans.woff2']) assert.ok(fs.existsSync(new URL('../'+name,import.meta.url)));
+console.log('PASS: navigation, reversible scroll boundaries, bounded 34-point constellation, interactions and assets');

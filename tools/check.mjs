@@ -48,9 +48,21 @@ for (const [i, entry] of entries.entries()) {
 }
 const offerOpening = html.match(/<p class="offer-intro"[^>]*>[\s\S]*?<ol class="pilot-steps">/)?.[0];
 assert.ok(offerOpening?.includes('href="mailto:kaupo@2km.ee"') && offerOpening.includes('href="#trail-find-knowledge"'), 'Pilot opening offers email and related work');
-assert.ok(html.indexOf('id="trail-find-knowledge"') < html.indexOf('class="fleet-visual"'), 'Named trail stops precede the constellation in reading order');
-for (const filter of html.matchAll(/<button class="fbtn[^\"]*" data-f="([^"]+)"[^>]*>[^<]*<span>(\d+)<\/span>/g)) {
-  assert.equal(Number(filter[2]), filter[1] === 'all' ? entries.length : entries.filter(e => e[1] === filter[1]).length, filter[1]);
+const filters = [...html.matchAll(/<option value="(\w*)">[^<]+ \((\d+)\)<\/option>/g)];
+assert.deepEqual(filters.map(m => m[1]).sort(), ['', ...new Set(entries.map(e=>e[1]))].sort());
+for (const [, category, count] of filters) {
+  assert.equal(Number(count), category ? entries.filter(e => e[1] === category).length : entries.length, category);
+}
+const site = graph.find(x => x['@type'] === 'WebSite');
+assert.equal(text(html.match(/<title>(.+?)<\/title>/)[1]),site.name);
+assert.ok(plain.startsWith('# ' + site.name + '\n\n> ' + site.description));
+assert.ok(html.includes('<meta name="description" content="' + site.description + '">'));
+assert.equal(collection.description, site.description);
+assert.ok(html.includes('<link rel="canonical" href="https://2km.ee/">'));
+assert.ok(html.includes('<meta name="robots" content="index, follow, max-image-preview:large">'));
+assert.ok(html.includes('type="text/plain" title="Plain-text portfolio" href="/llms.txt"'));
+for (const agent of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User']) {
+  assert.match(read('robots.txt'), new RegExp('User-agent: ' + agent + '\\s+Allow: /(?:\\s|$)', 'i'));
 }
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
 assert.equal(new Set(ids).size, ids.length, 'Unique HTML IDs');

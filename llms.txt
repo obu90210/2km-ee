@@ -1,15 +1,24 @@
-# Kaupo Karuse — AI Platform Lead
+# Kaupo Karuse — ERP Specialist, Systems Integration & Applied AI
 
-> Kaupo Karuse, AI Platform Lead in Tallinn. Practical AI pilots connecting business knowledge, systems and workflows, backed by 20+ years of ERP experience.
+> Kaupo Karuse, ERP specialist and AI platform lead in Tallinn, Estonia. Over 20 years in ERP, connecting business systems and reconciling accounting data.
 
 Canonical portfolio: https://2km.ee/
 GitHub: https://github.com/obu90210
 Contact: kaupo@2km.ee
-Content reviewed: 2026-12-04.
+Content reviewed: 2026-12-15.
+
+## Examples
+
+- [ERP integration](https://2km.ee/#story) — Check whether an invoice was saved after a connection dropped.
+- [ERP connector](https://2km.ee/#connector) — Review a draft goods receipt against the delivery.
+- [Accounting migration](https://2km.ee/#accounting) — Find a misallocated payment even when totals agree.
+- [Customer support](https://2km.ee/#chatbot) — Follow a question to a cited product guide.
+
+The interactive examples use fictional data. Project descriptions and dated measurements follow.
 
 ## About
 
-Kaupo helps businesses connect their knowledge, systems and workflows with AI. He brings 20+ years of ERP domain experience to focused AI pilots, platform design, implementation with coding assistants and developers, and operations. His work connects business requirements, MCP knowledge services, RAG, developer workflows, integration testing, and business applications. Claude supported much of the existing work; Codex is now part of his workflow too. He also uses a shared GPU AI box and runs models entirely locally on his own PC’s graphics card. He works across macOS, Windows, and Linux every day.
+Kaupo helps businesses integrate ERP systems, move accounting data and check balances and open invoices. He also builds AI tools for ERP work and customer support. He brings 20+ years of ERP domain experience to focused AI pilots, platform design, implementation with coding assistants and developers, and operations. His work connects business requirements, MCP knowledge services, RAG, developer workflows, integration testing, and business applications. Claude supported much of the existing work; Codex is now part of his workflow too. He also uses a shared GPU AI box and runs models entirely locally on his own PC’s graphics card. He works across macOS, Windows, and Linux every day.
 
 This is an author-maintained portfolio, not independent certification. Organisations, proprietary products, and customers are anonymised with Star Wars codenames. Technology names are literal. Astromech Link, Threepio Lexicon, HoloNet and Hyperspace Migration were reviewed on 4 December 2026. Customer Chatbot usage was measured from 25 September to 4 December 2026. Jedi Archives was counted separately on 20 October. The other project statuses date to July 2026. Usage figures below are dated observations, not current totals or claims of support resolution, satisfaction, or uptime.
 

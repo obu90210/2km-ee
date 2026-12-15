@@ -1,6 +1,6 @@
 # 2km.ee
 
-Kaupo Karuse’s personal portfolio and focused AI pilot offer: connect business knowledge, systems and workflows, backed by ERP expertise, knowledge services, customer support, developer tools and automation. Static HTML, CSS, and JavaScript. No build step or runtime packages.
+Kaupo Karuse’s portfolio covers ERP consulting, systems integration, accounting migration and applied AI. Visitors can try fictional ERP scenarios, explore 34 projects and discuss a focused pilot. Static HTML, CSS, and JavaScript. No build step or runtime packages.
 
 ## Working locally
 
@@ -30,14 +30,14 @@ The content check compares all 34 HTML project entries with JSON-LD and `llms.tx
 | Location | Purpose |
 | --- | --- |
 | `index.html`, `style.css` | Accessible page content, base styles, project index and structured data |
-| `fonts.css`, `assets/*.woff2` | Locally hosted Barlow and Atkinson font subsets and licences |
+| `fonts.css`, `assets/*.woff2` | Local Albert Sans variable font and licences |
 | `experience.css` | Photography, selected-work scenes, results, responsive layouts |
-| `script.js`, `theme.js` | Theme, filters, project links and sharing |
-| `experience.js`, `experience-geometry.js` | Scroll-linked illustrations and project constellation |
+| `script.js`, `theme.js` | Theme preference and sharing |
+| `experience.js`, `experience-geometry.js` | Chapter navigation, simulations, search, project links and constellation |
 | `migration-replay.html`, `migration-replay.css`, `migration-replay.js` | Fictional ERP migration replay and copyable citation to the portfolio case |
 | `assets/`, `photo-credits.html` | Locally served visuals and required photo attribution |
 | `llms.txt`, `sitemap.xml`, `og-image.png` | Plain-text portfolio, crawler and sharing metadata |
-| `docs/design.md` | Kidise kange typography, colour roles and visual rules |
+| `docs/design.md` | Typography, navigation and visual rules |
 | `docs/evidence.md` | Public measurement definitions and update procedure |
 | `docs/service-offering.md` | Focused pilot engagement, deliverables and illustrative industry applications |
 | `security.html`, `.well-known/security.txt` | Security design and vulnerability reporting |
@@ -47,7 +47,7 @@ The content check compares all 34 HTML project entries with JSON-LD and `llms.tx
 
 ## Editing content
 
-Keep each project's HTML entry, JSON-LD record, and `llms.txt` entry aligned. Keep permanent fragment IDs stable. When the selected stories change, their `data-illustration` and `data-caption` attributes drive the matching scene. All substantive content must remain available without JavaScript.
+Keep each project's HTML entry, JSON-LD record, and `llms.txt` entry aligned. Keep permanent fragment IDs stable. Project previews use the visible task heading and the opening sentences of the project record. All substantive content must remain available without JavaScript.
 
 The Work together section describes a focused AI pilot, with advisory and continued operation agreed separately. Its visible name and description must match the JSON-LD Service record and `llms.txt`; the content check verifies this. Industry examples are illustrative starting points, not delivered project claims.
 

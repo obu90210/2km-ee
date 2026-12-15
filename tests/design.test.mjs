@@ -76,3 +76,14 @@ for(const [theme,tokens]of Object.entries({light,dark})){
 const og=readFileSync(new URL('../og-image.png',import.meta.url));
 assert.deepEqual([...og.subarray(0,8)],[137,80,78,71,13,10,26,10],'Social PNG must contain actual PNG data');
 assert.equal(og.readUInt32BE(16),1200);assert.equal(og.readUInt32BE(20),630);
+
+const home = readFileSync(new URL('../experience.css',import.meta.url),'utf8');
+for (const [ink, paper] of [
+  ['#132b32','#f8f5eb'], ['#b13c1b','#f8f5eb'], ['#ffffff','#b13c1b'],
+  ['#f7f1df','#0e2028'], ['#ffaf7e','#0e2028'], ['#11252c','#ffaf7e'],
+  ['#fffaf0','#122f3d'], ['#ffbe8e','#122f3d'], ['#ffbe8e','#0c2431']
+]) {
+  assert.ok(home.includes(paper) && (ink==='#ffffff'||home.includes(ink)));
+  assert.ok(ratio(ink,paper)>=4.5,ink+' on '+paper);
+}
+console.log('PASS: homepage text and action contrast in both themes');

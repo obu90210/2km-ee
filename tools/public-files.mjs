@@ -4,6 +4,7 @@ export const publicFiles = [
   'migration-replay.html', 'migration-replay.css', 'migration-replay.js',
   'script.js', 'theme.js', 'experience.js', 'experience-geometry.js', 'experience.css',
   'favicon.svg', 'og-image.png', 'robots.txt', 'sitemap.xml', 'llms.txt', '.well-known/security.txt',
+  'assets/AlbertSans.woff2', 'assets/AlbertSans-OFL.txt', 'assets/sunset.jpg',
   'assets/atkinson-hyperlegible-next-license.txt',
   ...[400, 600].flatMap(weight => ['latin', 'latin-ext'].map(subset => `assets/atkinsonhyperlegiblenext-${weight}-${subset}.woff2`)),
   'assets/viru-bog.jpg', 'assets/kasmu-coast.jpg', 'assets/barlow-semi-condensed-license.txt',

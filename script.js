@@ -1,33 +1,3 @@
-// Progressive enhancement. The page renders complete without JS:
-// entries visible, native <details> expansion, light theme by default.
-
-// Navigation stays expanded until the phone menu is available.
-const navToggle = document.getElementById('nav-toggle');
-if (navToggle) {
-  const nav = document.getElementById('main-navigation');
-  const compact = matchMedia('(max-width: 640px)');
-  function setMenuOpen(open) {
-    navToggle.setAttribute('aria-expanded', String(open));
-    nav.hidden = !open;
-  }
-  function fitMenu() {
-    navToggle.hidden = !compact.matches;
-    setMenuOpen(!compact.matches || nav.contains(document.activeElement));
-  }
-  navToggle.addEventListener('click', () => setMenuOpen(nav.hidden));
-  nav.addEventListener('click', event => {
-    if (compact.matches && event.target.closest('a[href^="#"]')) setMenuOpen(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && compact.matches && !nav.hidden) {
-      setMenuOpen(false);
-      navToggle.focus();
-    }
-  });
-  compact.addEventListener('change', fitMenu);
-  fitMenu();
-}
-
 // Theme toggle (initial theme already applied by theme.js)
 const themeBtn = document.getElementById('theme-toggle');
 if (themeBtn) {
@@ -49,47 +19,6 @@ if (themeBtn) {
   updateControl();
   themeBtn.hidden = false;
 }
-
-// Category filters
-const filters = document.getElementById('filters');
-if (filters) {
-  filters.addEventListener('click', e => {
-    const btn = e.target.closest('button[data-f]');
-    if (!btn) return;
-    filters.querySelectorAll('button[data-f]').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed', 'true');
-    const want = btn.dataset.f;
-    document.querySelectorAll('.entry').forEach(entry => {
-      entry.hidden = want !== 'all' && entry.dataset.cat !== want;
-    });
-    const count = document.querySelectorAll('.entry:not([hidden])').length;
-    const feedback = document.getElementById('filter-status');
-    if (feedback) feedback.textContent = `Showing ${count} of ${document.querySelectorAll('.entry').length} projects.`;
-  });
-  filters.hidden = false;
-  const feedback = document.getElementById('filter-status');
-  if (feedback) feedback.hidden = false;
-}
-
-// Direct links open their details, including projects hidden by a category filter.
-function revealPortfolioDetails() {
-  let id;
-  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-  const target = document.getElementById(id);
-  if (!target) return;
-  const entry = target.classList.contains('entry') ? target : target.closest('details.metric-disclosure');
-  if (!entry) return;
-  if (entry.hidden) filters?.querySelector('[data-f="all"]')?.click();
-  entry.open = true;
-  target.scrollIntoView({ block: 'start' });
-}
-window.addEventListener('hashchange', revealPortfolioDetails);
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (link && link.getAttribute('href') === location.hash) revealPortfolioDetails();
-});
-revealPortfolioDetails();
 
 // Copy the published evidence and its canonical link from the same HTML visitors read.
 document.querySelectorAll('[data-citation]').forEach(citation => {
@@ -126,7 +55,7 @@ document.querySelectorAll('[data-citation]').forEach(citation => {
 document.querySelectorAll('a.permalink').forEach(link => {
   const entry = link.closest('.entry');
   if (!entry?.id) return;
-  const name = entry.querySelector('summary .name')?.textContent.trim() || entry.id;
+  const name = entry.querySelector('.name')?.textContent.trim() || entry.id;
   const url = new URL('https://2km.ee/');
   url.hash = entry.id;
   const group = document.createElement('div');
@@ -172,15 +101,4 @@ document.querySelectorAll('a.permalink').forEach(link => {
       button.disabled = false;
     }
   });
-});
-
-// Assemble the contact email at runtime so it never appears whole in the HTML source.
-document.querySelectorAll('.email-slot').forEach(el => {
-  const rev = s => s.split('').reverse().join('');
-  const addr = rev(el.dataset.u) + '@' + rev(el.dataset.d);
-  const link = document.createElement('a');
-  link.className = 'email-link';
-  link.href = 'mailto:' + addr;
-  link.textContent = addr;
-  el.replaceWith(link);
 });
