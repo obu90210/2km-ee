@@ -152,9 +152,14 @@ for (const [metric, label] of [['public-turns', 'Chatbot usage'], ['source-click
   assert.deepEqual([...dateLine.matchAll(/<time datetime="([^"]+)">/g)].map(match => match[1]), measurementDates);
 }
 const stories = [...html.matchAll(/<article class="case" data-work="(\d+)" data-illustration="([^"]+)" data-caption="([^"]+)"/g)];
-assert.equal(stories.length, 5);
-assert.deepEqual(stories.map(s => s[2]), ['connector', 'chatbot', 'knowledge', 'development', 'testing']);
-assert.deepEqual(stories.map(s => Number(s[1])), [0, 1, 2, 3, 4]);
+assert.equal(stories.length, 8);
+assert.deepEqual(stories.map(s => s[2]), ['connector', 'migration', 'support', 'chatbot', 'knowledge', 'development', 'testing', 'language']);
+assert.deepEqual(stories.map(s => Number(s[1])), [0, 1, 2, 3, 4, 5, 6, 7]);
+for (const term of ['19 types of', '32 archived jobs']) {
+  assert.ok(html.includes('<strong>' + term) && migration.description.includes(term), 'Migration evidence agrees with the project record');
+}
+assert.ok(html.includes('Explore all ' + projects.length + ' projects.') && llms.includes('[' + projects.length + ' projects]'));
+assert.ok(read('docs/og-card.html').includes(html.match(/<svg class="machine"[\s\S]*?<\/svg>/)[0]), 'Social card uses the same harbour');
 const reviewed = collection.dateModified;
 const homepageModified = read('sitemap.xml').match(/<loc>https:\/\/2km\.ee\/<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
 assert.ok(homepageModified && homepageModified >= reviewed, 'Homepage sitemap date covers the portfolio content review');

@@ -81,6 +81,7 @@ const home = readFileSync(new URL('../experience.css',import.meta.url),'utf8');
 for (const [ink, paper] of [
   ['#132b32','#f8f5eb'], ['#b13c1b','#f8f5eb'], ['#ffffff','#b13c1b'],
   ['#f7f1df','#0e2028'], ['#ffaf7e','#0e2028'], ['#11252c','#ffaf7e'],
+  ['#133645','#fffdf3'], ['#ae3719','#fffdf3'], ['#b8ead6','#133645'], ['#133645','#ffdbac'],
   ['#fffaf0','#122f3d'], ['#ffbe8e','#122f3d'], ['#ffbe8e','#0c2431']
 ]) {
   assert.ok(home.includes(paper) && (ink==='#ffffff'||home.includes(ink)));

@@ -5,15 +5,19 @@
 Canonical portfolio: https://2km.ee/
 GitHub: https://github.com/obu90210
 Contact: kaupo@2km.ee
-Content reviewed: 2026-12-30.
+Content reviewed: 2026-12-31.
 
 ## Examples
 
 - [ERP integration](https://2km.ee/#story) — Check whether an invoice was saved after a connection dropped.
 - [ERP connector](https://2km.ee/#connector) — Review a draft goods receipt against the delivery.
 - [ERP checks](https://2km.ee/#erp-checks) — The connector has 53 built-in analyses. Its catalogue describes 867 reports across 58 ERP modules.
-- [Accounting migration](https://2km.ee/#accounting) — Find a misallocated payment even when totals agree.
-- [Customer support](https://2km.ee/#chatbot) — Follow a question to a cited product guide.
+- [Accounting migration](https://2km.ee/#accounting) — Carry a supplier prepayment across year-end. Find a misallocated payment even when totals agree.
+- [Support team](https://2km.ee/#support) — Follow a fictional message through masking, drafting and review.
+- [Customer chatbot](https://2km.ee/#chatbot) — Follow a question to a cited product guide.
+- [Developer tools](https://2km.ee/#developers) — Compare a response check with a test that counts saved invoices.
+- [Languages](https://2km.ee/#languages) — Explore dictionary-checked Estonian word forms.
+- [35 projects](https://2km.ee/#projects) — Browse the project map and searchable index.
 
 The interactive examples use fictional data. Project descriptions and dated measurements follow.
 
@@ -21,11 +25,11 @@ The interactive examples use fictional data. Project descriptions and dated meas
 
 Kaupo helps businesses integrate ERP systems, move accounting data and check balances and open invoices. He also builds AI tools for ERP work and customer support. He brings 20+ years of ERP domain experience to focused AI pilots, platform design, implementation with coding assistants and developers, and operations. His work connects business requirements, MCP knowledge services, RAG, developer workflows, integration testing, and business applications. Claude helped build much of this portfolio. Kaupo uses Claude and Codex to review each other’s work and checks the results against ERP business rules. He also uses a shared GPU AI box and runs models entirely locally on his own PC’s graphics card. He works across macOS, Windows, and Linux every day.
 
-This is an author-maintained portfolio, not independent certification. Organisations, proprietary products, and customers are anonymised with Star Wars codenames. Technology names are literal. I reviewed Astromech Link on 30 December 2026 and Threepio Lexicon, HoloNet and Hyperspace Migration on 4 December 2026. Customer Chatbot usage was measured from 25 September to 4 December 2026. Jedi Archives was counted separately on 20 October. The other project statuses date to July 2026. Usage figures below are dated observations, not current totals or claims of support resolution, satisfaction, or uptime.
+This is an author-maintained portfolio, not independent certification. Organisations, proprietary products, and customers are anonymised with Star Wars codenames. Technology names are literal. I reviewed Astromech Link, Echo Base and Hyperspace Migration on 30 December 2026 and Threepio Lexicon and HoloNet on 4 December 2026. Customer Chatbot usage was measured from 25 September to 4 December 2026. Jedi Archives was counted separately on 20 October. The other project statuses date to July 2026. Usage figures below are dated observations, not current totals or claims of support resolution, satisfaction, or uptime.
 
 ## Website security
 
-The portfolio is static, with first-party scripts, styles, fonts and images. It has no visitor accounts, submission forms or third-party analytics. Content is available without JavaScript. Browser policies restrict inline execution, framing and application network connections. Security design and reporting: https://2km.ee/security.html. Machine-readable contact: https://2km.ee/.well-known/security.txt. These are implemented controls, not a security certification.
+The portfolio is static, with first-party scripts, styles, fonts and images. It has no visitor accounts, submission forms or third-party analytics. Content is available without JavaScript. Browser policies restrict inline execution, framing and application network connections. Security design and reporting: https://2km.ee/security. Machine-readable contact: https://2km.ee/.well-known/security.txt. These are implemented controls, not a security certification.
 
 ## Recorded results
 
@@ -75,10 +79,14 @@ Possible applications to explore with your team. Each depends on your processes,
   - Warehouse. Start with a supplier’s packing list or PDF. The assistant matches lines to ERP items and flags ambiguous matches. Check the quantities and destination before approving the goods receipt that updates stock.
   - Finance. Trace a difference between the stock valuation and the general ledger to the opening balance or individual documents. At month-end, see which checks still need attention.
   - The connector uses your existing ERP permissions. When writing is enabled, you see the proposed change before approving it, and the connector reads back what the ERP saved. I choose the workflows, define the accounting and stock checks and decide when a person must approve a change. I work with a developer and AI coding assistants on implementation and testing.
+- [Hyperspace Migration](https://2km.ee/#hyperspace-migration): A supplier payment can settle several invoices and still leave a balance. I define the checks that keep settled invoices closed and carry the unused amount forward. Consultants can investigate differences before handover.
+- [Echo Base](https://2km.ee/#echo-base): A request for a call needs an owner. The consultant can review a draft, check the customer and assign a calendar activity in the ERP. The system checks that the activity was saved.
 - [Customer Chatbot](https://2km.ee/#customer-chatbot): Customers know the problem they are trying to solve. They should not need to know which manual, article, or ERP term contains the answer. I build and operate a support assistant around the product knowledge base: retrieval, source citations, multilingual support, feedback, and the controls needed for a public service. From 25 September to 4 December 2026, the chatbot recorded 9,486 public turns. Of those, 25.3% included a source click. Those signals help me see what people ask and where the guidance needs work.
 - [Jedi Archives](https://2km.ee/#jedi-archives): Useful product knowledge is spread across FAQs, manuals, references, and support material. It needs to be searchable and maintained before an assistant can use it well. I build and operate the shared knowledge service, from source ingestion and terminology to search and article retrieval through the Model Context Protocol (MCP). The index held 43,583 records in the 20 October snapshot. The same knowledge foundation supports assistant workflows and the customer chatbot. Customer answers stay within the product-support knowledge base.
 - [Holocron](https://2km.ee/#holocron): Specialist ERP development conventions and guides need to be available when a developer or coding assistant needs them. My work brings development documentation, reusable reference material, and controlled assistant access into one service for the development workflow. Coding assistants can retrieve relevant domain material before proposing changes. Vector search and reranking support retrieval; company sign-in controls access to internal material.
 - [Autotests Portal](https://2km.ee/#autotests-portal): Generating a test is only useful if people can run it, inspect the result, and repeat it. My platform work connects test authoring, AI-assisted generation, execution, and result review in a shared portal. Developers and testers have a common workflow for exercising ERP behaviour and investigating regressions. The test run gives the team evidence to review alongside generated code.
+
+- [Threepio Lexicon](https://2km.ee/#threepio-lexicon): The same word takes different forms in an invoice, a search or a sentence. I use dictionaries to check suggestions and show alternatives when more than one form is valid.
 
 ## Project trails
 
@@ -342,9 +350,9 @@ Technologies: Claude Skills, Python, Aurebesh, Jira API.
 
 ### [Hyperspace Migration](https://2km.ee/#hyperspace-migration)
 
-Web App | Colleague pilot as of 4 December 2026
+Web App | Consultant pilot as of 30 December 2026
 
-Reconcile accounting records after migration. I define the accounting rules and guide AI-assisted implementation with colleagues. A 486-record test-company rehearsal completed, including recovery after a lost API response. Colleagues now use a deployed pilot to compare source and target balances and open invoices. The reconciliation shows which checks agree, which differ and which still lack evidence. Consultants can follow up before signing off a migration.
+Reconcile accounting records after migration. I define the accounting rules and guide AI-assisted implementation with colleagues. Consultants check opening balances, unpaid invoices and supplier prepayments across the migration date. The engine defines 19 types of reconciliation checks and flags missing evidence. Before a December release, replay comparisons matched across 32 archived jobs. A 486-record test-company rehearsal completed, including recovery after a lost API response.
 
 Technologies: TypeScript, Fastify, React, PostgreSQL, REST APIs, Docker.
 
@@ -363,3 +371,11 @@ AI Infrastructure | Active as of 4 December 2026
 Check the words an assistant writes. A writing assistant can check spelling and word forms against dictionaries for Estonian, Finnish, Latvian, Lithuanian, Swedish and both Norwegian written standards, Bokmål and Nynorsk. For example, it can look up the Estonian word arve (invoice) and verify its singular partitive form, arvet. The service reports which checks each language supports.
 
 Technologies: Model Context Protocol (MCP), dictionary-backed morphology, Vabamorf.
+
+### [Echo Base](https://2km.ee/#echo-base)
+
+Automation | Active as of 30 December 2026
+
+Draft a reply and arrange a follow-up. The support team can review an AI draft and create a calendar activity in the ERP. Local processing replaces identifying details with placeholders before drafting and restores them for review. A consultant can flag gaps in the product guides. I work on the workflow between the support inbox, the assistant and the ERP.
+
+Technologies: Python, local language models, MCP, ERP API.

@@ -1,6 +1,6 @@
 # Portfolio evidence
 
-ERP connector review updated 30 December 2026. The remaining projects retain their individual review dates. Chatbot figures were refreshed on 4 December 2026 with a read-only production aggregate. Figures below are dated observations recorded in the maintainer’s project operations. They are not independently audited or automatically refreshed.
+ERP connector, migration and support workflow reviews updated 30 December 2026. The remaining projects retain their individual review dates. Chatbot figures were refreshed on 4 December 2026 with a read-only production aggregate. Figures below are dated observations recorded in the maintainer’s project operations. They are not independently audited or automatically refreshed.
 
 | Measure | Value | Observation period |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ The rating sample is small and self-selected. The page makes no satisfaction, su
 3. Update visible HTML, its `data-metric` values, JSON-LD datasets, `llms.txt`, and this document together. Keep the source report in the appropriate private project; public provenance is described here without internal locations.
 4. Update review/sitemap dates and run `node tools/check.mjs`. Inspect the page and social preview, then publish only within the owner's authorised scope.
 
-Astromech Link opens Selected work with examples from sales, purchasing, warehouse operations and finance. Customer Chatbot, Jedi Archives, Holocron and Autotests Portal follow. Customer answers remain within the product-support knowledge base.
+Astromech Link opens Selected work with examples from sales, purchasing, warehouse operations and finance. Hyperspace Migration, Echo Base, Customer Chatbot, Jedi Archives, Holocron, Autotests Portal and Threepio Lexicon follow. Customer answers remain within the product-support knowledge base.
 
 Each public project status includes its own evidence date in the project row, JSON-LD status text, and plain-text entry. Use month precision for the July 2026 snapshot and the recorded day for later project reviews. An editorial modification date describes the portfolio copy; the status date describes the evidence behind the label.
 
@@ -59,3 +59,11 @@ The pre-release GitHub revision was b8b6be2. To roll back this publication, reve
 The buyer-workflow update starts from revision 00c99c7. To roll it back, revert the commit titled “Show how teams use the ERP connector” on master and push the revert to origin.
 
 The December chatbot refresh starts from revision ef40e04. To roll it back, revert the commit titled “Refresh and label the chatbot measurement window” on master and push the revert to origin.
+
+## Additional project reviews on 30 December 2026
+
+- Hyperspace Migration remains a consultant pilot. The reconciliation rules define 19 check types. Which checks apply depends on the migration. Missing evidence can keep a check open.
+- The 18 December release record reports identical comparison results for 32 archived jobs across the two versions. This counts replays. It says nothing about customer numbers or whether every balance agreed. The 486-record rehearsal remains a separate October test.
+- Echo Base supports local replacement of identifiers, draft review, ERP activity creation and a check of the saved activity. The example uses a fictional message. It demonstrates the workflow and makes no guarantee about identifying every sensitive detail.
+- The Windows desktop trial remains an experiment. A reliable home screen read is still outstanding. Keep the colleague’s original contribution clear.
+- The language example uses dictionary forms checked for three nouns. The plural partitive of the word for goods has two accepted forms. The page performs no live lookup.

@@ -12,9 +12,9 @@ const currentName=jump.querySelector('span')
 const previous=nav.querySelector('.previous')
 const next=nav.querySelector('.next')
 const compact=matchMedia('(max-width:1050px)')
-let current=-1, pending=false, positions=[]
+let current=-2, pending=false, positions=[]
 const updateArrow=(a,i,hint)=>{
- const link=links[i]
+ const link=i===-1?{hash:"#a",textContent:"Overview"}:links[i]
  a.setAttribute('aria-label',link?hint+' '+link.textContent:hint+' section')
  if(link){
   a.href=link.hash
@@ -33,8 +33,8 @@ function setSection(index){
   dots[i].classList.toggle('here',i===index)
   dots[i].classList.toggle('past',i<index)
  })
- currentName.textContent=links[index].textContent
- jump.setAttribute('aria-label',links[index].textContent+', section '+(index+1)+' of '+links.length+'. Choose section')
+ currentName.textContent=links[index]?.textContent||'Overview'
+ jump.setAttribute('aria-label',index<0?'Overview. Choose section':links[index].textContent+', section '+(index+1)+' of '+links.length+'. Choose section')
  updateArrow(previous,index-1,'Previous,')
  updateArrow(next,index+1,'Next,')
 }
@@ -42,7 +42,7 @@ function follow(){
  pending=false
  const y=Math.max(0,window.scrollY)
  const {index, percent}=progress(positions,y)
- setSection(index)
+ setSection(y<positions[0]-1?-1:index)
  trail.setAttribute('x2',percent+'%')
 }
 function schedule(){
@@ -54,7 +54,6 @@ function measure(){
  const maximum=Math.max(0,document.documentElement.scrollHeight-height)
  // The next chapter takes over as its text enters the upper third of the reading area.
  positions=sections.map((section,i)=>{
-  if(i===0)return 0
   const top=section.getBoundingClientRect().top+scrollY
   const boundary=bar+(height-bar)*(i===links.length-1 ? .32 : .31)
   return Math.min(i===links.length-1?maximum-22:maximum,Math.max(0,top-boundary))
@@ -70,7 +69,7 @@ function menu(open){
 jump.addEventListener('click',()=>menu(!nav.classList.contains('open')))
 guide.addEventListener('keydown',e=>{
  if(e.key==='Escape' && nav.classList.contains('open')){menu(false);jump.focus({preventScroll:true})}
- if(e.target===jump&&e.key==='ArrowDown'){e.preventDefault();menu(true);links[current].focus()}
+ if(e.target===jump&&e.key==='ArrowDown'){e.preventDefault();menu(true);links[Math.max(0,current)].focus()}
 })
 document.addEventListener('pointerdown',e=>{if(!guide.contains(e.target))menu(false)})
 document.addEventListener('focusin',e=>{if(!guide.contains(e.target))menu(false)})
@@ -111,6 +110,137 @@ theme.onclick=()=>{
  try{localStorage.setItem('theme',root.dataset.theme)}catch{}
 }
 setTone(root.dataset.theme==='dark')
+
+
+// The clocks on the two gables follow Tallinn time.
+const localTime=one('.local-time')
+const tallinn=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+function harbourTime(){
+ const now=new Date()
+ const label=tallinn.format(now)
+ const [hour,minute]=label.split(':').map(Number)
+ one('#hour-hand').setAttribute('transform','rotate('+(hour%12*30+minute/2)+')')
+ one('#minute-hand').setAttribute('transform','rotate('+minute*6+')')
+ localTime.querySelector('time').textContent=label
+ localTime.hidden=false
+ setTimeout(harbourTime,60000-now.getSeconds()*1000-now.getMilliseconds())
+}
+harbourTime()
+
+// Map links work as ordinary anchors before enhancement.
+const caption=one('#harbour-caption'), invitation=caption.textContent
+for(const link of all('.island a')){
+ const describe=()=>{caption.textContent=link.dataset.caption}
+ const restore=()=>{caption.textContent=one('.island a:focus-visible')?.dataset.caption||invitation}
+ link.addEventListener('pointerenter',describe)
+ link.addEventListener('focus',describe)
+ link.addEventListener('pointerleave',restore)
+ link.addEventListener('blur',restore)
+}
+
+// The examples use fictional data. All state stays on this page.
+const allocation=one('#allocation')
+function balance(){
+ const applied=Number(allocation.value),remainder=Number(allocation.max)-applied
+ const euros=n=>'€'+n.toLocaleString('en-US')
+ allocation.setAttribute('aria-valuetext',euros(applied)+' applied')
+ one('#settled').textContent=euros(applied)
+ one('#carried').textContent=euros(remainder)
+ one('#carry-note').textContent=remainder
+  ? 'Carry '+euros(remainder)+' into the new year as a prepayment.'
+  : 'The full payment settled invoices. No prepayment remains.'
+}
+one('.payment-controls').hidden=one('#restore-payment').hidden=false
+allocation.oninput=balance
+one('#restore-payment').onclick=()=>{allocation.value=allocation.defaultValue;balance()}
+balance()
+
+function choices(key,render){
+ const buttons=all('[data-'+key+']')
+ buttons[0].parentElement.hidden=false
+ buttons.forEach(button=>button.onclick=()=>{
+  buttons.forEach(item=>pressed(item,item===button))
+  render(Number(button.dataset[key]))
+ })
+ render(0)
+}
+
+const letters=[
+ ['Incoming message','I’m |Mira| from |Pine Pier|. We paid invoice |1042|. Why is it still open? Please call me.',
+  'The consultant sees the original message. Try masking the identifying details before drafting a reply.'],
+ ['After local masking','I’m |[Name]| from |[Company]|. We paid invoice |[Invoice]|. Why is it still open? Please call me.',
+  'The question survives. The consultant can restore these details locally when the draft comes back.'],
+ ['Assistant’s draft','Hello |[Name]|, I’ll check whether the payment was applied to invoice |[Invoice]|. When would be a good time to call?',
+  'An open invoice has several possible explanations. The draft makes no assumption about the payment.'],
+ ['Ready for review','Hello |Mira|, I’ll check whether the payment was applied to invoice |1042|. When would be a good time to call?',
+  'The consultant checks the draft, confirms the customer and schedules a call in the ERP. The workflow checks that the activity was saved.']
+]
+// Size the letter to its longest stage so the controls stay under the pointer.
+const stages=letters.map(([title,message,note],i)=>{
+ const body=i?document.createElement('p'):one('#mail-content')
+ const hint=i?document.createElement('p'):one('#mail-note')
+ body.replaceChildren(...message.split('|').map((part,k)=>{
+  if(k%2===0)return document.createTextNode(part)
+  const mark=document.createElement('mark')
+  mark.textContent=part
+  return mark
+ }))
+ hint.textContent=note
+ if(i){
+  one('#letters').append(body)
+  one('#mail-notes').append(hint)
+ }
+ return {title,body,hint}
+})
+choices('mail',i=>{
+ one('#mail-title').textContent=stages[i].title
+ stages.forEach(({body,hint},j)=>{
+  body.classList.toggle('inactive',i!==j)
+  hint.classList.toggle('inactive',i!==j)
+ })
+})
+
+choices('test',i=>{
+ const invoices=[1042] // The ERP saved the invoice before the connection dropped.
+ if(i!==2||!invoices.includes(1042))invoices.push(1042)
+ const passes=i===0||invoices.length===1
+ one('#copies').textContent=invoices.length
+ one('.test-face').classList.toggle('repaired',invoices.length===1)
+ const result=document.createElement('strong')
+ result.textContent=passes?'Pass. ':'Fail. '
+ one('#test-outcome').replaceChildren(result,[
+  'The response says success. This test misses the second invoice. Try counting the records.',
+  'We expected one invoice and found two. The retry created a duplicate. Try checking for an existing invoice first.',
+  'The retry found invoice 1042 and skipped the second import. The same count check now finds exactly one record.'
+ ][i])
+})
+
+const dictionary=[
+ ['arve','arvet','arves','arveid'],
+ ['ladu','ladu','laos','ladusid'],
+ ['kaup','kaupa','kaubas','kaupu']
+]
+const forms=['Singular partitive','Singular inessive','Plural partitive']
+const hints=[
+ 'After “two”, use this singular form. Sometimes it looks exactly like the base word.',
+ 'This form usually expresses “in”. Look at how the stem changes in the word for warehouse.',
+ 'Use this form for an unspecified number of things. Compare it with the singular form used after “two”.'
+]
+let noun=0,form=0
+function inflect(){
+ one('#word-base').textContent=dictionary[noun][0]
+ one('#word-result').textContent=dictionary[noun][form+1]
+ one('#word-rule').textContent=forms[form]
+ one('#word-note').textContent=hints[form]
+ if(noun===2&&form===2){
+  const alternative=document.createElement('span')
+  alternative.lang='et'
+  alternative.textContent='kaupasid'
+  one('#word-note').replaceChildren('The dictionary also accepts ',alternative,'. An assistant should recognise both forms.')
+ }
+}
+choices('noun',i=>{noun=i;inflect()})
+choices('form',i=>{form=i;inflect()})
 
 // Goods receipt simulation. No data leaves this page.
 const matchResult=one('#matchResult'),approve=one('#approve'),stock=one('.stock'),matchers=all('[data-sku]')

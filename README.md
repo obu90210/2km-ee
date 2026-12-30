@@ -1,6 +1,6 @@
 # 2km.ee
 
-Kaupo Karuse’s portfolio covers ERP consulting, systems integration, accounting migration and applied AI. Visitors can try fictional ERP scenarios, explore 34 projects and discuss a focused pilot. Static HTML, CSS, and JavaScript. No build step or runtime packages.
+Kaupo Karuse’s portfolio covers ERP consulting, systems integration, accounting migration and applied AI. Visitors can try fictional ERP scenarios, explore 35 projects and discuss a focused pilot. Static HTML, CSS, and JavaScript. No build step or runtime packages.
 
 ## Working locally
 
@@ -23,7 +23,7 @@ node tests/security.test.mjs
 node tests/design.test.mjs
 ```
 
-The content check compares all 34 HTML project entries with JSON-LD and `llms.txt`, verifies dated measurements, counts, fragment links, local assets, story mappings, and packaging exclusions. The tests cover scroll geometry, project sharing/fallbacks, and private-path protection in the preview server. Inspect desktop and phone layouts in both themes before publishing; also check reduced motion and reading without JavaScript.
+The content check compares all 35 HTML project entries with JSON-LD and `llms.txt`, verifies dated measurements, counts, fragment links, local assets, story mappings, and packaging exclusions. The tests cover scroll geometry, project sharing/fallbacks, and private-path protection in the preview server. Inspect desktop and phone layouts in both themes before publishing; also check reduced motion and reading without JavaScript.
 
 ## Files
 
