@@ -1,6 +1,6 @@
 # Portfolio evidence
 
-Project reviews updated 4 December 2026. Chatbot figures were refreshed on 4 December 2026 with a read-only production aggregate. Figures below are dated observations recorded in the maintainer’s project operations. They are not independently audited or automatically refreshed.
+ERP connector review updated 30 December 2026. The remaining projects retain their individual review dates. Chatbot figures were refreshed on 4 December 2026 with a read-only production aggregate. Figures below are dated observations recorded in the maintainer’s project operations. They are not independently audited or automatically refreshed.
 
 | Measure | Value | Observation period |
 | --- | --- | --- |
@@ -36,6 +36,16 @@ Each public project status includes its own evidence date in the project row, JS
 ## Migration development evidence — 29 October 2026
 
 On 29 October, Hyperspace Migration was listed as In development. A read-only implementation review and the project's recorded manual verification support the description: a 486-record test-company rehearsal completed, including recovery after a saved record's API response was lost. This is a controlled test rehearsal, not a customer migration or production-readiness claim. At that review, automated reconciliation and final cut-over were in development. The public entry includes no customer data, private product names or internal system locations.
+
+## ERP connector review on 30 December 2026
+
+The release record and report catalogue support the Astromech Link update. Count unique report entries and distinct module codes in the catalogue released with the connector. The snapshot contains 867 report descriptions across 58 modules. The catalogue includes restricted reports. Users can run only the reports their setup and permissions allow.
+
+Count the 53 distinct built-in analyses separately. Cross-check their identifiers against the analyses linked to the example questions. Multiple questions can lead to the same analysis. The month-end review is one analysis covering 16 areas. These counts describe functionality. They do not measure usage or customer results.
+
+The four examples illustrate stock movements, purchase requirements, ledger reconciliation and month-end checks. The quantities are fictional. Check the released rules and test cases before changing them. For the purchase example, a supplier order multiple applies. The month-end review distinguishes incomplete checks from successful ones.
+
+Keep the figures in the ERP chapter, project entry, structured description and plain text aligned. Review the release evidence again before changing the status date.
 
 ## Project reviews on 4 December 2026
 

@@ -46,6 +46,13 @@ for (const [i, entry] of entries.entries()) {
   const plainProject = plain.split(`### [${item.name}](${item.url})\n\n`)[1];
   assert.equal(plainProject?.split('\n', 1)[0].split(' | ')[1], qualifiedStatus, 'Plain-text status and date: ' + item.name);
 }
+const connector = projects.find(({ item }) => item.url.endsWith('#astromech-link')).item;
+const checks = html.match(/<section [^>]*id="erp-checks"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert.ok(checks && html.includes('href="#erp-checks"'), 'ERP checks link and examples');
+for (const count of ['53 built-in analyses', '867 reports', '58 ERP modules', '16 areas']) {
+  assert.ok(text(checks).includes(count) && connector.description.includes(count), 'ERP connector coverage: ' + count);
+}
+assert.equal((checks.match(/<summary>/g) ?? []).length, 4, 'Four ERP questions');
 const offerOpening = html.match(/<p class="offer-intro"[^>]*>[\s\S]*?<ol class="pilot-steps">/)?.[0];
 assert.ok(offerOpening?.includes('href="mailto:kaupo@2km.ee"') && offerOpening.includes('href="#trail-find-knowledge"'), 'Pilot opening offers email and related work');
 const filters = [...html.matchAll(/<option value="(\w*)">[^<]+ \((\d+)\)<\/option>/g)];

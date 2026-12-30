@@ -5,12 +5,13 @@
 Canonical portfolio: https://2km.ee/
 GitHub: https://github.com/obu90210
 Contact: kaupo@2km.ee
-Content reviewed: 2026-12-21.
+Content reviewed: 2026-12-30.
 
 ## Examples
 
 - [ERP integration](https://2km.ee/#story) — Check whether an invoice was saved after a connection dropped.
 - [ERP connector](https://2km.ee/#connector) — Review a draft goods receipt against the delivery.
+- [ERP checks](https://2km.ee/#erp-checks) — The connector has 53 built-in analyses. Its catalogue describes 867 reports across 58 ERP modules.
 - [Accounting migration](https://2km.ee/#accounting) — Find a misallocated payment even when totals agree.
 - [Customer support](https://2km.ee/#chatbot) — Follow a question to a cited product guide.
 
@@ -20,7 +21,7 @@ The interactive examples use fictional data. Project descriptions and dated meas
 
 Kaupo helps businesses integrate ERP systems, move accounting data and check balances and open invoices. He also builds AI tools for ERP work and customer support. He brings 20+ years of ERP domain experience to focused AI pilots, platform design, implementation with coding assistants and developers, and operations. His work connects business requirements, MCP knowledge services, RAG, developer workflows, integration testing, and business applications. Claude helped build much of this portfolio. Kaupo uses Claude and Codex to review each other’s work and checks the results against ERP business rules. He also uses a shared GPU AI box and runs models entirely locally on his own PC’s graphics card. He works across macOS, Windows, and Linux every day.
 
-This is an author-maintained portfolio, not independent certification. Organisations, proprietary products, and customers are anonymised with Star Wars codenames. Technology names are literal. Astromech Link, Threepio Lexicon, HoloNet and Hyperspace Migration were reviewed on 4 December 2026. Customer Chatbot usage was measured from 25 September to 4 December 2026. Jedi Archives was counted separately on 20 October. The other project statuses date to July 2026. Usage figures below are dated observations, not current totals or claims of support resolution, satisfaction, or uptime.
+This is an author-maintained portfolio, not independent certification. Organisations, proprietary products, and customers are anonymised with Star Wars codenames. Technology names are literal. I reviewed Astromech Link on 30 December 2026 and Threepio Lexicon, HoloNet and Hyperspace Migration on 4 December 2026. Customer Chatbot usage was measured from 25 September to 4 December 2026. Jedi Archives was counted separately on 20 October. The other project statuses date to July 2026. Usage figures below are dated observations, not current totals or claims of support resolution, satisfaction, or uptime.
 
 ## Website security
 
@@ -67,12 +68,13 @@ Possible applications to explore with your team. Each depends on your processes,
 
 ## Selected work
 
-- [Astromech Link](https://2km.ee/#astromech-link): Ask a question in your own words. Astromech Link finds the relevant ERP report or records and can prepare the next transaction in the same conversation.
-  - Sales. A customer wants to reorder. Ask what they bought last time, check the quantities and have the assistant prepare a new quotation for review.
-  - Purchasing. Prepare a purchase order with the supplier, items and quantities. When an invoice falls due, review a supplier payment draft. You authorise the transfer separately.
+- [Astromech Link](https://2km.ee/#astromech-link): Astromech Link connects an AI assistant to your ERP through the Model Context Protocol (MCP). Ask a question in your own words. The connector can compare reports and individual records, then prepare a transaction for review.
+  - Did we deduct stock twice? Suppose we ship three cartons. The delivery and the invoice both list three. Did stock fall by three or six? The connector checks the item history to see which documents reduced stock. It also checks returns and credit notes before flagging a possible duplicate.
+  - Sales. Use a customer’s purchase history to draft a quotation. For delivered orders, the connector checks for an existing draft invoice before offering to prepare another.
+  - Purchasing. Compare open sales orders with stock on hand and outstanding purchases. Review a purchase order for the shortfall. Supplier payments stay in draft until you act separately.
   - Warehouse. Start with a supplier’s packing list or PDF. The assistant matches lines to ERP items and flags ambiguous matches. Check the quantities and destination before approving the goods receipt that updates stock.
-  - Finance. Ask “How much do customers owe us today?” or “What is our stock worth?” For month-end, ask for last month’s trial balance and which report the figures came from.
-  - The connector uses your existing ERP permissions. When writing is enabled, you see the proposed change before approving it, and the connector reads back what the ERP saved. I lead the product decisions about which workflows to support and where approval belongs. I work with a developer and AI coding assistants on implementation and testing.
+  - Finance. Trace a difference between the stock valuation and the general ledger to the opening balance or individual documents. At month-end, see which checks still need attention.
+  - The connector uses your existing ERP permissions. When writing is enabled, you see the proposed change before approving it, and the connector reads back what the ERP saved. I choose the workflows, define the accounting and stock checks and decide when a person must approve a change. I work with a developer and AI coding assistants on implementation and testing.
 - [Customer Chatbot](https://2km.ee/#customer-chatbot): Customers know the problem they are trying to solve. They should not need to know which manual, article, or ERP term contains the answer. I build and operate a support assistant around the product knowledge base: retrieval, source citations, multilingual support, feedback, and the controls needed for a public service. From 25 September to 4 December 2026, the chatbot recorded 9,486 public turns. Of those, 25.3% included a source click. Those signals help me see what people ask and where the guidance needs work.
 - [Jedi Archives](https://2km.ee/#jedi-archives): Useful product knowledge is spread across FAQs, manuals, references, and support material. It needs to be searchable and maintained before an assistant can use it well. I build and operate the shared knowledge service, from source ingestion and terminology to search and article retrieval through the Model Context Protocol (MCP). The index held 43,583 records in the 20 October snapshot. The same knowledge foundation supports assistant workflows and the customer chatbot. Customer answers stay within the product-support knowledge base.
 - [Holocron](https://2km.ee/#holocron): Specialist ERP development conventions and guides need to be available when a developer or coding assistant needs them. My work brings development documentation, reusable reference material, and controlled assistant access into one service for the development workflow. Coding assistants can retrieve relevant domain material before proposing changes. Vector search and reranking support retrieval; company sign-in controls access to internal material.
@@ -348,9 +350,9 @@ Technologies: TypeScript, Fastify, React, PostgreSQL, REST APIs, Docker.
 
 ### [Astromech Link](https://2km.ee/#astromech-link)
 
-Integration | Active as of 4 December 2026
+Integration | Active as of 30 December 2026
 
-Use your ERP from an AI conversation. Sales teams can look up a customer’s buying history and prepare a quotation or sales order. Purchasing can prepare purchase orders and draft supplier payments. Warehouse staff can match a supplier’s packing list to ERP items and review a goods receipt before stock moves. Finance can check receivables, stock value or a trial balance. The connector uses each person’s ERP permissions. Where writing is enabled, it previews changes for approval and reads back the saved record.
+Check ERP figures from an AI conversation. Did a delivery and an invoice deduct the same stock twice? Astromech Link checks the item history, returns and credit notes before flagging a possible duplicate. The connector has 53 built-in analyses. Its catalogue describes 867 reports across 58 ERP modules. Access depends on the report and the user’s ERP permissions. The month-end review covers 16 areas and flags checks it could not complete. Where writing is enabled, users can review and approve a draft goods receipt or purchase order. The connector reads back the saved record.
 
 Technologies: Model Context Protocol (MCP), ERP REST API, Python.
 
