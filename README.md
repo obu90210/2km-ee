@@ -30,7 +30,7 @@ The content check compares all 34 HTML project entries with JSON-LD and `llms.tx
 | Location | Purpose |
 | --- | --- |
 | `index.html`, `style.css` | Accessible page content, base styles, project index and structured data |
-| `fonts.css`, `assets/*.woff2` | Local Albert Sans variable font and licences |
+| `fonts.css`, `assets/*.woff2` | Local Rubik variable font and licences |
 | `experience.css` | Photography, selected-work scenes, results, responsive layouts |
 | `script.js`, `theme.js` | Theme preference and sharing |
 | `experience.js`, `experience-geometry.js` | Chapter navigation, simulations, search, project links and constellation |

@@ -8,9 +8,9 @@
   gap: clamp(24px, 6vw, 80px);
   padding-block: var(--space-section) var(--space-heading);
 }
-.replay-intro h1 { margin: 0 0 24px; letter-spacing: -.025em; text-wrap: balance; }
+.replay-intro h1 { margin: 0 0 24px; letter-spacing: -.005em; text-wrap: balance; }
 .replay-intro p { max-width: 44ch; }
-.replay-lead { font-size: var(--type-lead); font-weight: 600; margin-bottom: 8px; }
+.replay-lead { font-size: var(--type-lead); font-weight: 400; margin-bottom: 8px; }
 .replay-evidence-link { display: inline-flex; align-items: center; min-height: var(--control-size); margin-top: 14px; font-size: var(--type-support); }
 .replay-demo {
   padding: clamp(16px, 3vw, 32px);
@@ -35,7 +35,7 @@
 .replay-step { scroll-margin-block: 22px; padding-top: 24px; }
 .replay-step + .replay-step:not([hidden]) { margin-top: 24px; border-top: 1px solid var(--scene-line); }
 [data-replay][data-interactive] .replay-step { margin-top: 0; border-top: 0; }
-.replay-step h2 { font-size: var(--type-story); font-weight: 700; line-height: 1.15; margin-bottom: 14px; }
+.replay-step h2 { font-size: var(--type-story); font-weight: 300; line-height: 1.15; margin-bottom: 14px; }
 .replay-step p { max-width: 50ch; }
 .replay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 20px; }
 .replay-actions a:not(.primary-action) { display: inline-flex; align-items: center; min-height: var(--control-size); font-size: var(--type-support); }

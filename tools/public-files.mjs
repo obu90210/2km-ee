@@ -4,11 +4,8 @@ export const publicFiles = [
   'migration-replay.html', 'migration-replay.css', 'migration-replay.js',
   'script.js', 'theme.js', 'experience.js', 'experience-geometry.js', 'experience.css',
   'favicon.svg', 'og-image.png', 'robots.txt', 'sitemap.xml', 'llms.txt', '.well-known/security.txt',
-  'assets/AlbertSans.woff2', 'assets/AlbertSans-OFL.txt', 'assets/sunset.jpg',
-  'assets/atkinson-hyperlegible-next-license.txt',
-  ...[400, 600].flatMap(weight => ['latin', 'latin-ext'].map(subset => `assets/atkinsonhyperlegiblenext-${weight}-${subset}.woff2`)),
-  'assets/viru-bog.jpg', 'assets/kasmu-coast.jpg', 'assets/barlow-semi-condensed-license.txt',
-  ...[700, 900].flatMap(weight => ['latin', 'latin-ext', 'vietnamese'].map(subset => `assets/barlow-semi-condensed-${weight}-${subset}.woff2`)),
+  'assets/Rubik.woff2', 'assets/Rubik-latin-ext.woff2', 'assets/Rubik-OFL.txt',
+  'assets/sunset.jpg', 'assets/viru-bog.jpg', 'assets/kasmu-coast.jpg',
 ];
 const allowedFiles = new Set(publicFiles);
 

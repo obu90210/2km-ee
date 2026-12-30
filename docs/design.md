@@ -4,8 +4,8 @@ The December 2026 homepage introduces Kaupo as an ERP specialist in Tallinn. The
 
 ## Layout and typography
 
-- Use local Albert Sans. The variable WOFF2 comes from the Albert Sans project via Google Fonts. See [the licence](../assets/AlbertSans-OFL.txt).
-- Keep regular-weight, large headings on their own. Use 20px or larger body copy, 18px supporting text and 16px photo credits.
+- Use local Rubik. Serve the Latin and extended Latin variable WOFF2 files from Google Fonts (Rubik v31) locally. Preload only Latin. See [the licence](../assets/Rubik-OFL.txt).
+- Use Rubik Light (300) for large standalone headings, paragraphs and chapter links. Use 400 for introductions and labels, and 500 for actions and emphasis. Use 20px or larger body copy, 18px supporting text and 16px photo credits.
 - The homepage uses a warm light surface, dark blue text and copper actions. Switch to pale text and lighter copper on dark scenes. Retain the light default and respect the saved theme across pages.
 - Preserve the full-width photography, responsive crops and attribution. See [photography](photography.md).
 - Keep the chapter names and the progress line in view. On smaller screens the current section opens a menu and the arrows lead to neighbouring sections. Leave native links visible without scripts.

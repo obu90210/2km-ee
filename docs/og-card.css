@@ -7,12 +7,12 @@ body {
   display: grid;
   grid-template-columns: 44% 56%;
   align-items: center;
-  font: 400 38px/1.18 "Albert Sans", sans-serif;
-  letter-spacing: -.025em;
+  font: 400 38px/1.18 "Rubik", sans-serif;
+  letter-spacing: normal;
   color: #132b32;
   background: #f8f5eb;
 }
 span { color: #b13c1b }
-h1 { margin: 50px 0 42px -4px; font-size: 112px; line-height: .92; font-weight: 400; letter-spacing: -.045em }
+h1 { margin: 50px 0 42px -4px; font-size: 112px; line-height: 1; font-weight: 300; letter-spacing: -.005em }
 p { margin: 0 }
 .machine { display: block; width: 100% }

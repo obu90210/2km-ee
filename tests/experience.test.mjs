@@ -27,5 +27,5 @@ for(const id of ['prevProject','nextProject','counter','category','query','appro
   assert.ok(html.includes('id="'+id+'"'),id);
 }
 assert.ok(html.includes('/photo-credits'));
-for(const name of ['experience.js','experience-geometry.js','experience.css','photo-credits.html','assets/viru-bog.jpg','assets/kasmu-coast.jpg','assets/sunset.jpg','assets/AlbertSans.woff2']) assert.ok(fs.existsSync(new URL('../'+name,import.meta.url)));
+for(const name of ['experience.js','experience-geometry.js','experience.css','photo-credits.html','assets/viru-bog.jpg','assets/kasmu-coast.jpg','assets/sunset.jpg','assets/Rubik.woff2','assets/Rubik-latin-ext.woff2','assets/Rubik-OFL.txt']) assert.ok(fs.existsSync(new URL('../'+name,import.meta.url)));
 console.log('PASS: navigation, reversible scroll boundaries, bounded 34-point constellation, interactions and assets');
